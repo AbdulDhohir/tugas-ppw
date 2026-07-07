@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fit & Flare Studio</title>
+  <!-- BARIS KODE UNTUK MEMUNCULKAN LOGO DI TAB BROWSER (FAVICON) -->
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <style>
+    /* ==========================================================================
+       1. CUSTOM BASE STYLES
+       ========================================================================== */
+    body {
+      background-color: #fcfbfa;
+      color: #333;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    h1, h2, h3, h4, .navbar-brand {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* ==========================================================================
+       2. NAVBAR CUSTOMIZATION
+       ========================================================================== */
+    .navbar {
+      padding: 25px 0;
+      transition: all 0.4s ease-in-out;
+      z-index: 1050;
+    }
+
+    .navbar .navbar-brand, 
+    .navbar .nav-link,
+    .navbar .dropdown-toggle {
+      color: #ffffff !important;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 14px;
+      transition: color 0.3s ease;
+    }
+
+    .navbar .navbar-brand {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .navbar.scrolled {
+      background-color: rgba(255, 255, 255, 0.98) !important;
+      padding: 12px 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .navbar.scrolled .navbar-brand, 
+    .navbar.scrolled .nav-link,
+    .navbar.scrolled .dropdown-toggle {
+      color: #2c2520 !important;
+    }
+
+    .navbar .nav-link:hover,
+    .navbar .dropdown-toggle:hover {
+      opacity: 0.7;
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION WITH CINEMATIC ZOOM
+       ========================================================================== */
+    .hero-section {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      will-change: transform;
+    }
+
+    .hero-bg-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 2;
+    }
+
+    .hero-container {
+      position: relative;
+      z-index: 3;
+      animation: fadeInUp 1.5s ease-out forwards;
+    }
+
+    .hero-description {
+      font-size: 1rem;
+      line-height: 1.7;
+      opacity: 0.9;
+    }
+
+    /* ==========================================================================
+       4. LUXURY SWIPER SLIDER STYLES (MENGADOPSI LAYOUT MENU KATEGORI)
+       ========================================================================== */
+    .videoSwiper, .studioSwiper {
+      width: 100%;
+      padding: 30px 0 50px 0 !important;
+    }
+
+    .item-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.75s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    /* Efek gambar/video samping: Mengecil dan sedikit redup */
+    .item-card img, .item-card .video-wrapper {
+      width: 100%;
+      height: auto;
+      opacity: 0.35;
+      transform: scale(0.88);
+      filter: blur(0.3px);
+      transition: all 0.75s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    /* Efek gambar/video tengah (Slide Aktif): Menonjol tajam */
+    .item-card.swiper-slide-active img, 
+    .item-card.swiper-slide-active .video-wrapper {
+      opacity: 1;
+      transform: scale(1.05);
+      filter: none;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15) !important;
+    }
+
+    .item-card .slider-mini-caption {
+      text-align: center;
+      margin-top: 25px;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: all 0.5s ease;
+    }
+
+    .item-card.swiper-slide-active .slider-mini-caption {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.2s;
+    }
+
+    .custom-nav-btn {
+      color: #2c2520 !important;
+      font-size: 2.5rem;
+      opacity: 0.5;
+      transition: opacity 0.3s, transform 0.2s;
+      z-index: 10;
+      cursor: pointer;
+    }
+
+    .custom-nav-btn:hover {
+      opacity: 1;
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    /* Frame portrait khusus video local .mp4 agar seimbang rapi */
+    .video-wrapper {
+      max-width: 300px;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      border-radius: 12px;
+      background-color: #000;
+    }
+
+    .video-wrapper video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR HOME -->
+  <nav id="navbar" class="navbar navbar-expand-lg fixed-top bg-transparent">
+    <div class="container">
+      <!-- NAVBAR BRAND YANG SERAGAM DI SEMUA HALAMAN -->
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html" style="font-family: 'Playfair Display', Georgia, serif; font-size: 20px; letter-spacing: 1.5px; padding: 0;">
+        <!-- Mengunci ukuran tinggi logo maksimal 32px agar konsisten kecil & rapi -->
+        <img src="assets/images/logo.png" alt="Logo Fit & Flare" style="max-height: 32px; width: auto; object-fit: contain; margin: 0;">
+        <span>FIT AND FLARE STUDIO</span>
+      </a>
+      <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav gap-3">
+          <li class="nav-item"><a class="nav-link active fw-bold" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="katalog.html">Katalog</a></li>
+          <li class="nav-item"><a class="nav-link" href="cara-sewa.html">Cara Sewa</a></li>
+          <li class="nav-item"><a class="nav-link" href="tentang-kami.html">Tentang Kami</a></li>
+          <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+<!-- HERO SECTION -->
+  <section class="hero-section">
+    <div class="hero-bg-container" id="hero-bg">
+      <img src="assets/images/unnamed.jpg" alt="Background">
+    </div>
+    <div class="container hero-container text-center text-white">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+            <h1 class="display-3 mb-2">Fit & Flare Studio</h1>
+          </div>
+
+          <p class="hero-description mb-5 px-3">
+            Gaun pesta dengan siluet klasik dan elegan. Terbuat dari tulle halus berlapis satin.
+          </p>
+          <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+            <a href="katalog.html" class="btn btn-custom-solid">Sewa Sekarang</a>
+            <a href="#testimonial-slider-section" class="btn btn-custom-outline">Lihat Detail</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light" id="testimonial-slider-section">
+    <div class="container py-5">
+      
+      <div class="row justify-content-center mb-5">
+        <div class="col-12 text-center mb-4">
+          <h2 class="mb-3" style="font-size: 36px; font-style: italic;">Celebrity Testimonials</h2>
+          <p class="text-muted small text-uppercase" style="letter-spacing: 1px;">Keseruan Tokoh Publik Bersama Fit & Flare Studio</p>
+        </div>
+
+        <div class="col-lg-12 position-relative px-5">
+          <div class="swiper videoSwiper">
+            <div class="swiper-wrapper">
+              
+              <div class="swiper-slide item-card">
+                <div class="video-wrapper shadow" style="cursor: pointer;">
+                  <video id="video-vina" class="testi-video" preload="metadata" muted playsinline onclick="toggleMute(this)">
+                    <source src="assets/video/testi-vina.mp4" type="video/mp4">
+                  </video>
+                </div>
+                <div class="slider-mini-caption">
+                  <h5 class="fw-bold mb-1 text-dark"><i class="bi bi-mic-fill"></i> Vina Panduwinata</h5>
+                  <p class="small text-muted m-0">(Klik untuk suara)</p>
+                </div>
+              </div>
+              
+              <div class="swiper-slide item-card">
+                <div class="video-wrapper shadow" style="cursor: pointer;">
+                  <video id="video-dian" class="testi-video" preload="metadata" muted playsinline onclick="toggleMute(this)">
+                    <source src="assets/video/testi-dian.mp4" type="video/mp4">
+                  </video>
+                </div>
+                <div class="slider-mini-caption">
+                  <h5 class="fw-bold mb-1 text-dark"><i class="bi bi-stars"></i> Dian Nitami</h5>
+                  <p class="small text-muted m-0">(Klik untuk suara)</p>
+                </div>
+              </div>
+              
+              <div class="swiper-slide item-card">
+                <div class="video-wrapper shadow" style="cursor: pointer;">
+                  <video id="video-gempi" class="testi-video" preload="metadata" muted playsinline onclick="toggleMute(this)">
+                    <source src="assets/video/testi-gempi.mp4" type="video/mp4">
+                  </video>
+                </div>
+                <div class="slider-mini-caption">
+                  <h5 class="fw-bold mb-1 text-dark"><i class="bi bi-heart-fill text-danger"></i> Gempi</h5>
+                  <p class="small text-muted m-0">(Klik untuk suara)</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <button class="btn-video-prev custom-nav-btn position-absolute top-50 start-0 translate-middle-y border-0 bg-transparent" type="button">
+            <i class="bi bi-arrow-left-circle-fill"></i>
+          </button>
+          <button class="btn-video-next custom-nav-btn position-absolute top-50 end-0 translate-middle-y border-0 bg-transparent" type="button">
+            <i class="bi bi-arrow-right-circle-fill"></i>
+          </button>
+        </div>
+      </div>
+
+      <hr class="my-5 opacity-25">
+
+      <div class="row justify-content-center pt-3">
+        <div class="col-10 text-center mb-4">
+          <h4 class="fw-bold">Our Premium Collection Grid</h4>
+          <p class="text-muted small">Visualisasi asli gaun rancangan eksklusif studio kami</p>
+        </div>
+        
+        <div class="col-lg-12 position-relative px-5">
+          <div class="swiper studioSwiper">
+            <div class="swiper-wrapper">
+              
+              <div class="swiper-slide item-card">
+                <a href="katalog.html" style="text-decoration: none; width: 100%;">
+                  <img src="assets/images/kategori-kebaya-elite.jpg" alt="Kebaya Elite" class="img-fluid rounded">
+                  <div class="slider-mini-caption">
+                    <h5 class="fw-bold mb-1 text-dark">Kebaya Elite</h5>
+                    <p class="small text-muted m-0">Koleksi kebaya premium dengan detail payet eksklusif</p>
+                  </div>
+                </a>
+              </div>
+              
+              <div class="swiper-slide item-card">
+                <a href="katalog.html" style="text-decoration: none; width: 100%;">
+                  <img src="assets/images/kategori-kebaya-prime.jpg" alt="Kebaya Prime" class="img-fluid rounded">
+                  <div class="slider-mini-caption">
+                    <h5 class="fw-bold mb-1 text-dark">Kebaya Prime</h5>
+                    <p class="small text-muted m-0">Pilihan kebaya anggun untuk momen wisuda dan pesta</p>
+                  </div>
+                </a>
+              </div>
+              
+              <div class="swiper-slide item-card">
+                <a href="katalog.html" style="text-decoration: none; width: 100%;">
+                  <img src="assets/images/kategori-prewedding.jpg" alt="Gaun Prewedding" class="img-fluid rounded">
+                  <div class="slider-mini-caption">
+                    <h5 class="fw-bold mb-1 text-dark">Gaun Prewedding</h5>
+                    <p class="small text-muted m-0">Abadikan momen romantis Anda dengan gaun impian</p>
+                  </div>
+                </a>
+              </div>
+              
+              <div class="swiper-slide item-card">
+                <a href="katalog.html" style="text-decoration: none; width: 100%;">
+                  <img src="assets/images/kategori-maternity.jpg" alt="Gaun Maternity" class="img-fluid rounded">
+                  <div class="slider-mini-caption">
+                    <h5 class="fw-bold mb-1 text-dark">Gaun Maternity</h5>
+                    <p class="small text-muted m-0">Desain gaun hamil yang nyaman namun tetap memukau</p>
+                  </div>
+                </a>
+              </div>
+              
+              <div class="swiper-slide item-card">
+                <a href="katalog.html" style="text-decoration: none; width: 100%;">
+                  <img src="assets/images/kategori-long-dress.jpg" alt="Gaun Pesta - Long Dress" class="img-fluid rounded">
+                  <div class="slider-mini-caption">
+                    <h5 class="fw-bold mb-1 text-dark">Gaun Pesta - Long Dress</h5>
+                    <p class="small text-muted m-0">Siluet panjang yang memberikan impresi mewah</p>
+                  </div>
+                </a>
+              </div>
+
+              <div class="swiper-slide item-card">
+                <a href="katalog.html" style="text-decoration: none; width: 100%;">
+                  <img src="assets/images/kategori-midi-dress.jpg" alt="Gaun Pesta - Midi Dress" class="img-fluid rounded">
+                  <div class="slider-mini-caption">
+                    <h5 class="fw-bold mb-1 text-dark">Gaun Pesta - Midi Dress</h5>
+                    <p class="small text-muted m-0">Gaya semi-formal yang chic, modis, dan dinamis</p>
+                  </div>
+                </a>
+              </div>
+
+              <div class="swiper-slide item-card">
+                <a href="katalog.html" style="text-decoration: none; width: 100%;">
+                  <img src="assets/images/kategori-mini-dress.jpg" alt="Gaun Pesta - Mini Dress" class="img-fluid rounded">
+                  <div class="slider-mini-caption">
+                    <h5 class="fw-bold mb-1 text-dark">Gaun Pesta - Mini Dress</h5>
+                    <p class="small text-muted m-0">Tampilan gaun pendek yang segar dan playful</p>
+                  </div>
+                </a>
+              </div>
+
+              <div class="swiper-slide item-card">
+                <a href="katalog.html" style="text-decoration: none; width: 100%;">
+                  <img src="assets/images/kategori-anak-pesta.jpg" alt="Gaun Anak Pesta" class="img-fluid rounded">
+                  <div class="slider-mini-caption">
+                    <h5 class="fw-bold mb-1 text-dark">Gaun Anak Pesta</h5>
+                    <p class="small text-muted m-0">Gaun pesta imut dengan bahan lembut ramah anak</p>
+                  </div>
+                </a>
+              </div>
+
+              <div class="swiper-slide item-card">
+                <a href="katalog.html" style="text-decoration: none; width: 100%;">
+                  <img src="assets/images/kategori-adat-anak.jpg" alt="Busana Adat Anak" class="img-fluid rounded">
+                  <div class="slider-mini-caption">
+                    <h5 class="fw-bold mb-1 text-dark">Busana Adat Anak</h5>
+                    <p class="small text-muted m-0">Pakaian tradisional cilik untuk upacara adat</p>
+                  </div>
+                </a>
+              </div>
+
+              <div class="swiper-slide item-card">
+                <a href="katalog.html" style="text-decoration: none; width: 100%;">
+                  <img src="assets/images/kategori-adat-dewasa.jpg" alt="Busana Adat Dewasa" class="img-fluid rounded">
+                  <div class="slider-mini-caption">
+                    <h5 class="fw-bold mb-1 text-dark">Busana Adat Dewasa</h5>
+                    <p class="small text-muted m-0">Ragam baju adat nusantara bernilai estetika tinggi</p>
+                  </div>
+                </a>
+              </div>
+
+              <div class="swiper-slide item-card">
+                <a href="katalog.html" style="text-decoration: none; width: 100%;">
+                  <img src="assets/images/kategori-blazer.jpg" alt="Blazer Wanita" class="img-fluid rounded">
+                  <div class="slider-mini-caption">
+                    <h5 class="fw-bold mb-1 text-dark">Blazer Wanita</h5>
+                    <p class="small text-muted m-0">Outerwear struktural formal untuk kebutuhan karir</p>
+                  </div>
+                </a>
+              </div>
+
+              <div class="swiper-slide item-card">
+                <a href="katalog.html" style="text-decoration: none; width: 100%;">
+                  <img src="assets/images/kategori-jas.jpg" alt="Jas Pria" class="img-fluid rounded">
+                  <div class="slider-mini-caption">
+                    <h5 class="fw-bold mb-1 text-dark">Jas Pria</h5>
+                    <p class="small text-muted m-0">Setelan tuxedo dan jas formal pria berpotongan tegas</p>
+                  </div>
+                </a>
+              </div>
+
+            </div>
+          </div>
+
+          <button class="btn-swiper-prev custom-nav-btn position-absolute top-50 start-0 translate-middle-y border-0 bg-transparent" type="button">
+            <i class="bi bi-arrow-left-circle-fill"></i>
+          </button>
+          <button class="btn-swiper-next custom-nav-btn position-absolute top-50 end-0 translate-middle-y border-0 bg-transparent" type="button">
+            <i class="bi bi-arrow-right-circle-fill"></i>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="bg-white text-center py-4 border-top">
+    <p class="text-muted small mb-0">&copy; 2026 Fit & Flare Studio by Alquiler de vestidos. All rights reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+    // 1. INTERAKTIF TOGGLE MUTE JAVASCRIPT
+    function toggleMute(videoElement) {
+      if (videoElement.muted) {
+        videoElement.muted = false; 
+        console.log("Suara aktif");
+      } else {
+        videoElement.muted = true;  
+        console.log("Suara mati");
+      }
+    }
+
+    // 2. INISIALISASI SLIDER VIDEO TESTIMONI CELEBRITY
+    const videoSwiper = new Swiper('.videoSwiper', {
+      slidesPerView: 1,         
+      centeredSlides: true,     
+      loop: true,               
+      spaceBetween: 10,         
+      grabCursor: true,         
+      speed: 800,
+      navigation: {
+        nextEl: '.btn-video-next',
+        prevEl: '.btn-video-prev',
+      },
+      breakpoints: {
+        768: {
+          slidesPerView: 3,     
+          spaceBetween: 30,     
+        }
+      },
+      on: {
+        init: function () {
+          manageVideoPlayback(this);
+        },
+        slideChange: function () {
+          manageVideoPlayback(this);
+        }
+      }
+    });
+
+    // LOGIKA PEMUTARAN VIDEO & OTOMATIS BERGESER (AUTO NEXT PLAY ACCORDING TO USER REQUIREMENT)
+    function manageVideoPlayback(swiperInstance) {
+      let allVideos = document.querySelectorAll('.testi-video');
+      allVideos.forEach(video => {
+        video.pause();
+        video.currentTime = 0;
+      });
+
+      let activeSlide = swiperInstance.slides[swiperInstance.activeIndex];
+      if (activeSlide) {
+        let activeVideo = activeSlide.querySelector('.testi-video');
+        if (activeVideo) {
+          activeVideo.play().catch(error => console.log("Autoplay diblokir browser sebelum interaksi."));
+          
+          // Setelah video di tengah selesai diputar, otomatis geser slide!
+          activeVideo.onended = function() {
+            swiperInstance.slideNext();
+          };
+        }
+      }
+    }
+
+    // 3. INISIALISASI SLIDER 12 KATEGORI UTAMA PRODUK STUDIO
+    const studioSwiper = new Swiper('.studioSwiper', {
+      slidesPerView: 1,         
+      centeredSlides: true,     
+      loop: true,               
+      spaceBetween: 10,         
+      grabCursor: true,         
+      speed: 1000,              
+      autoplay: {
+        delay: 3000,            
+        disableOnInteraction: false, 
+      },
+      navigation: {
+        nextEl: '.btn-swiper-next',
+        prevEl: '.btn-swiper-prev',
+      },
+      breakpoints: {
+        768: {
+          slidesPerView: 3,     
+          spaceBetween: 30,     
+        }
+      }
+    });
+
+    // 4. EFHEK CINEMATIC SCROLL PARALLAX BACKGROUND HERO
+    window.addEventListener('scroll', function() {
+      const navbar = document.getElementById('navbar');
+      const heroBg = document.getElementById('hero-bg');
+      let scrollValue = window.scrollY;
+
+      if (scrollValue > 50) {
+        navbar.classList.add('scrolled'); 
+      } else {
+        navbar.classList.remove('scrolled'); 
+      }
+
+      let opacityAmount = 1 - (scrollValue / window.innerHeight);
+      heroBg.style.opacity = Math.max(opacityAmount, 0);
+
+      let scaleAmount = 1 + (scrollValue * 0.0005); 
+      let translateAmount = scrollValue * 0.15;
+
+      if (scrollValue < window.innerHeight) {
+        heroBg.style.transform = `translateY(${translateAmount}px) scale(${scaleAmount})`;
+      }
+    });
+  </script>
+
+</body>
+</html>

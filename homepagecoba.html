@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fit & Flare Studio</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <style>
+    /* ==========================================================================
+       1. CUSTOM BASE STYLES
+       ========================================================================== */
+    body {
+      background-color: #fcfbfa;
+      color: #333;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    h1, h2, h3, h4, .navbar-brand, .size-price {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* ==========================================================================
+       2. NAVBAR CUSTOMIZATION
+       ========================================================================== */
+    .navbar {
+      padding: 25px 0;
+      transition: all 0.4s ease-in-out;
+      z-index: 1050;
+    }
+
+    .navbar .navbar-brand, 
+    .navbar .nav-link,
+    .navbar .dropdown-toggle {
+      color: #ffffff !important;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 14px;
+      transition: color 0.3s ease;
+    }
+
+    .navbar .navbar-brand {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .navbar.scrolled {
+      background-color: rgba(255, 255, 255, 0.98) !important;
+      padding: 12px 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .navbar.scrolled .navbar-brand, 
+    .navbar.scrolled .nav-link,
+    .navbar.scrolled .dropdown-toggle {
+      color: #2c2520 !important;
+    }
+
+    .navbar .nav-link:hover,
+    .navbar .dropdown-toggle:hover {
+      opacity: 0.7;
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION WITH CINEMATIC ZOOM (STATIC BACKGROUND)
+       ========================================================================== */
+    .hero-section {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      will-change: transform;
+    }
+
+    .hero-bg-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 2;
+    }
+
+    .hero-container {
+      position: relative;
+      z-index: 3;
+      animation: fadeInUp 1.5s ease-out forwards;
+    }
+
+    .hero-description {
+      font-size: 1rem;
+      line-height: 1.7;
+      opacity: 0.9;
+    }
+
+    /* ==========================================================================
+       4. INTEGRATED PRODUCT CAROUSEL
+       ========================================================================== */
+    .content-carousel {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    }
+
+    .content-carousel .carousel-item {
+      height: 400px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .content-carousel .carousel-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to top, rgba(44, 37, 32, 0.85), rgba(0,0,0,0.1));
+      z-index: 1;
+    }
+
+    .carousel-caption-custom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 40px;
+      z-index: 2;
+      color: #fff;
+      text-align: left;
+    }
+
+    .content-carousel .carousel-item.active h3 {
+      animation: fadeInUp 0.8s ease-out both;
+    }
+    .content-carousel .carousel-item.active p {
+      animation: fadeInUp 1s ease-out both;
+    }
+
+    .content-carousel .carousel-indicators button {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    /* ==========================================================================
+       5. REVISED SWIPER SLIDER (DIJAMIN SMOOTH & TANPA TUMPANG TINDIH)
+       ========================================================================== */
+    .studioSwiper {
+      width: 100%;
+      padding: 30px 0 50px 0 !important; /* Ruang aman agar efek pembesaran tidak terpotong */
+    }
+
+    .item-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      /* Menggunakan timing fungsi cubic-bezier agar pergerakan terasa mewah & smooth */
+      transition: all 0.75s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    /* Gambar Samping: Otomatis mengecil dan sedikit redup */
+    .item-card img {
+      width: 100%;
+      height: auto;
+      opacity: 0.35;
+      transform: scale(0.88);
+      filter: blur(0.3px);
+      transition: all 0.75s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    /* Gambar Tengah (Slide Aktif): Menonjol, tajam, dan memiliki bayangan */
+    .item-card.swiper-slide-active img {
+      opacity: 1;
+      transform: scale(1.05);
+      filter: none;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15) !important;
+    }
+
+    /* Menyembunyikan teks info bawaan milik gambar samping */
+    .item-card .slider-mini-caption {
+      text-align: center;
+      margin-top: 25px;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: all 0.5s ease;
+    }
+
+    /* Memunculkan teks info dengan efek delay tipis hanya di gambar tengah */
+    .item-card.swiper-slide-active .slider-mini-caption {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.2s;
+    }
+
+    /* Memperbaiki posisi dan estetika tombol navigasi */
+    .custom-nav-btn {
+      color: #2c2520 !important;
+      font-size: 2.5rem;
+      opacity: 0.5;
+      transition: opacity 0.3s, transform 0.2s;
+      z-index: 10;
+      cursor: pointer;
+    }
+
+    .custom-nav-btn:hover {
+      opacity: 1;
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    /* ==========================================================================
+       6. CUSTOM BUTTONS
+       ========================================================================== */
+    .btn-custom-solid {
+      background-color: #ffffff;
+      color: #2c2520;
+      border: 1px solid #ffffff;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 12px;
+      padding: 12px 30px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .btn-custom-solid:hover {
+      background-color: #2c2520;
+      color: #ffffff;
+      border-color: #2c2520;
+    }
+
+    .btn-custom-outline {
+      background-color: transparent;
+      color: #ffffff;
+      border: 1px solid #ffffff;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 12px;
+      padding: 12px 30px;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .btn-custom-outline:hover {
+      background-color: #ffffff;
+      color: #2c2520;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar" class="navbar navbar-expand-lg fixed-top bg-transparent">
+    <div class="container">
+      <a class="navbar-brand" href="#">Fit & Flare Studio</a>
+      <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav gap-3">
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">Explore Menu</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="#">About</a></li>
+              <li><a class="dropdown-item" href="#">Custom Order</a></li>
+              <li><a class="dropdown-item" href="#">Collections</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#">Contact</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero-section">
+    <div class="hero-bg-container" id="hero-bg">
+      <img src="unnamed.jpg" alt="Ivory Whisper Background">
+    </div>
+
+    <div class="container hero-container text-center text-white">
+      <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+          <h1 class="display-3 mb-2">Fit & Flare Studio</h1>
+          <p class="hero-description mb-5 px-3">
+            Gaun pesta dengan siluet klasik dan elegan. Terbuat dari tulle halus berlapis satin.
+          </p>
+          <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+            <a href="#sewa" class="btn btn-custom-solid">Sewa Sekarang</a>
+            <a href="#gallery-section" class="btn btn-custom-outline">Lihat Detail</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-light" id="sewa">
+    <div class="container py-5">
+      
+      <div class="text-center mb-5">
+        <h2 class="mb-4">Syarat & Ketentuan Sewa</h2>
+        <p class="text-muted mx-auto mb-5" style="max-width: 600px; line-height: 1.8;">
+          Kami memastikan setiap gaun dalam kondisi prima, bersih, dan siap pakai untuk hari istimewa Anda. Hubungi kami untuk fitting atau kustomisasi ukuran lebih lanjut.
+        </p>
+      </div>
+
+      <div class="row g-4 justify-content-center mb-5" id="carousel-section">
+        <div class="col-lg-6 col-md-6">
+          <div id="galleryCarousel" class="carousel slide carousel-fade content-carousel" data-bs-ride="carousel" data-bs-interval="3500">
+            <div class="carousel-indicators">
+              <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="0" class="active"></button>
+              <button type="button" data-bs-target="#galleryCarousel" data-bs-slide-to="1"></button>
+            </div>
+            <div class="carousel-inner">
+              <div class="carousel-item active" style="background-image: url('https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=1200');">
+                <div class="carousel-caption-custom">
+                  <span class="badge bg-light text-dark mb-2 px-3">Lookbook</span>
+                  <h3 class="fw-bold">Classic Silhouettes</h3>
+                  <p class="small opacity-75">Koleksi gaun pesta dengan potongan A-Line yang anggun.</p>
+                </div>
+              </div>
+              <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1566174053879-31528523f8ae?q=80&w=1200');">
+                <div class="carousel-caption-custom">
+                  <span class="badge bg-light text-dark mb-2 px-3">Lookbook</span>
+                  <h3 class="fw-bold">Modern Ballgown</h3>
+                  <p class="small opacity-75">Detail tulle premium berlapis kemewahan satin.</p>
+                </div>
+              </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#galleryCarousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#galleryCarousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="col-lg-6 col-md-6">
+          <div id="rulesCarousel" class="carousel slide carousel-fade content-carousel" data-bs-ride="carousel" data-bs-interval="4000">
+            <div class="carousel-indicators">
+              <button type="button" data-bs-target="#rulesCarousel" data-bs-slide-to="0" class="active"></button>
+              <button type="button" data-bs-target="#rulesCarousel" data-bs-slide-to="1"></button>
+            </div>
+            <div class="carousel-inner">
+              <div class="carousel-item active" style="background-image: url('https://images.unsplash.com/photo-1549416878-b9ca35c2d47b?q=80&w=1200');">
+                <div class="carousel-caption-custom">
+                  <span class="badge bg-warning text-dark mb-2 px-3">Aturan Sewa 01</span>
+                  <h3 class="fw-bold">Durasi & Pengembalian</h3>
+                  <p class="small opacity-75">Masa sewa standar berdurasi 3 hari. Keterlambatan akan dikenakan biaya tambahan per hari.</p>
+                </div>
+              </div>
+              <div class="carousel-item" style="background-image: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=1200');">
+                <div class="carousel-caption-custom">
+                  <span class="badge bg-warning text-dark mb-2 px-3">Aturan Sewa 02</span>
+                  <h3 class="fw-bold">Jaminan Kebersihan</h3>
+                  <p class="small opacity-75">Semua pakaian sudah di-laundry secara profesional. Anda tidak perlu mencucinya kembali saat mengembalikan.</p>
+                </div>
+              </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#rulesCarousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#rulesCarousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <hr class="my-5 opacity-25">
+
+      <div class="row justify-content-center pt-3" id="gallery-section">
+        <div class="col-10 text-center mb-4">
+          <h4 class="fw-bold">Our Premium Collection Grid</h4>
+          <p class="text-muted small">Visualisasi aseli gaun rancangan eksklusif studio kami</p>
+        </div>
+        
+        <div class="col-lg-12 position-relative px-5">
+          
+          <div class="swiper studioSwiper">
+            <div class="swiper-wrapper">
+              
+              <div class="swiper-slide item-card">
+                <img src="WhatsApp Image 2026-06-15 at 14.45.25.jpeg" alt="Koleksi Studio 1" class="img-fluid rounded">
+                <div class="slider-mini-caption">
+                  <h5 class="fw-bold mb-1 text-dark">The First Silhouette</h5>
+                  <p class="small text-muted m-0">Gaya anggun menawan untuk momen berharga</p>
+                </div>
+              </div>
+              
+              <div class="swiper-slide item-card">
+                <img src="WhatsApp Image 2026-06-15 at 14.45.25.jpeg" alt="Koleksi Studio 2" class="img-fluid rounded">
+                <div class="slider-mini-caption">
+                  <h5 class="fw-bold mb-1 text-dark">The Luxe Mahogany</h5>
+                  <p class="small text-muted m-0">Gaya struktural premium dengan rincian payet halus</p>
+                </div>
+              </div>
+              
+              <div class="swiper-slide item-card">
+                <img src="WhatsApp Image 2026-06-15 at 14.45.25.jpeg" alt="Koleksi Studio 3" class="img-fluid rounded">
+                <div class="slider-mini-caption">
+                  <h5 class="fw-bold mb-1 text-dark">The Ivory Whisper</h5>
+                  <p class="small text-muted m-0">Kombinasi klasik siluet A-line berbalut tulle transparan</p>
+                </div>
+              </div>
+              
+              <div class="swiper-slide item-card">
+                <img src="WhatsApp Image 2026-06-15 at 14.45.25.jpeg" alt="Koleksi Studio 4" class="img-fluid rounded">
+                <div class="slider-mini-caption">
+                  <h5 class="fw-bold mb-1 text-dark">The Adeline Crimson</h5>
+                  <p class="small text-muted m-0">Gaun megah bernuansa merah maroon yang memikat</p>
+                </div>
+              </div>
+              
+              <div class="swiper-slide item-card">
+                <img src="WhatsApp Image 2026-06-15 at 14.45.25.jpeg" alt="Koleksi Studio 5" class="img-fluid rounded">
+                <div class="slider-mini-caption">
+                  <h5 class="fw-bold mb-1 text-dark">The Elika Princess</h5>
+                  <p class="small text-muted m-0">Sentuhan modern ballgown dengan kilau megah</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <button class="btn-swiper-prev custom-nav-btn position-absolute top-50 start-0 translate-middle-y border-0 bg-transparent" type="button">
+            <i class="bi bi-arrow-left-circle-fill"></i>
+          </button>
+          <button class="btn-swiper-next custom-nav-btn position-absolute top-50 end-0 translate-middle-y border-0 bg-transparent" type="button">
+            <i class="bi bi-arrow-right-circle-fill"></i>
+          </button>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+    // 1. Inisialisasi Jalannya Swiper Slider
+    // 1. Inisialisasi Jalannya Swiper Slider
+    const swiper = new Swiper('.studioSwiper', {
+      slidesPerView: 1,         
+      centeredSlides: true,     
+      loop: true,               
+      spaceBetween: 10,         
+      grabCursor: true,         
+      speed: 1000,               // Ini kecepatan ANIMASI saat bergeser (1000 milidetik)
+
+      // --- KODE BARU TAMBAHAN UNTUK JEDA SLIDE OTOMATIS ---
+      autoplay: {
+        delay: 3000,            // Jeda waktu diam sebelum pindah otomatis (3000ms = 3 detik)
+        disableOnInteraction: false, // Slider tetap berputar otomatis meskipun user habis nge-klik/drag manual
+      },
+      // ----------------------------------------------------
+      
+      navigation: {
+        nextEl: '.btn-swiper-next',
+        prevEl: '.btn-swiper-prev',
+      },
+      
+      // Mengatur batas responsive layout grid
+      breakpoints: {
+        768: {
+          slidesPerView: 3,     
+          spaceBetween: 30,     
+        }
+      }
+    });
+
+    // 2. Script Parallax Hero Effect Bawaan Kamu
+    window.addEventListener('scroll', function() {
+      const navbar = document.getElementById('navbar');
+      const heroBg = document.getElementById('hero-bg');
+      let scrollValue = window.scrollY;
+
+      if (scrollValue > 50) {
+        navbar.classList.add('scrolled'); 
+      } else {
+        navbar.classList.remove('scrolled'); 
+      }
+
+      let opacityAmount = 1 - (scrollValue / window.innerHeight);
+      heroBg.style.opacity = Math.max(opacityAmount, 0);
+
+      let scaleAmount = 1 + (scrollValue * 0.0005); 
+      let translateAmount = scrollValue * 0.15;
+
+      if (scrollValue < window.innerHeight) {
+        heroBg.style.transform = `translateY(${translateAmount}px) scale(${scaleAmount})`;
+      }
+    });
+  </script>
+
+</body>
+</html>
